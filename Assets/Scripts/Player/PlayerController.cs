@@ -5,6 +5,7 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine.UI;
 using System.Collections;
+using UnityEditor.ShaderGraph;
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerController : MonoBehaviour
 {
@@ -18,13 +19,13 @@ public class PlayerController : MonoBehaviour
     private float movementX;
     private float movementY;
     private bool dashRequested;
-    private bool doubleJump = true;
+    private bool doubleJump;
     [SerializeField]
     private float dashCooldown = 5.0f;
     private float nextDash;
 
     [SerializeField]
-    private Image shift;
+    private Image Dash;
 
     [SerializeField]
     [Range(0.0f, 10.0f)]
@@ -40,13 +41,19 @@ public class PlayerController : MonoBehaviour
     private Animator shiftAnimator;
 
     private ParticleSystem particle;
+    [SerializeField]
+    private PlayerAbilityManager abilityManager;
+    bool canDash;
+    bool canDoubleJump;
+    [SerializeField]
+    private Image jumpIcon;
 
 
     // Initialize physics before input callbacks can run.
     void Awake()
     {
 
-        particle = GetComponentInChildren<ParticleSystem>();
+        
 
         rb = GetComponent<Rigidbody>();
         rb.sleepThreshold = 0.0f;
@@ -55,9 +62,25 @@ public class PlayerController : MonoBehaviour
         {
             movementCamera = Camera.main.transform;
         }
+    }
+
+    private void Start()
+    {
+        particle = GetComponentInChildren<ParticleSystem>();
         var main = particle.main;
         main.simulationSpace = ParticleSystemSimulationSpace.World;
 
+        canDash = abilityManager.canPlayerDash();
+        /*
+        FIX ME
+        FIX ME
+        FIX ME
+        */
+        canDoubleJump = abilityManager.canPlayerDoubleJump();
+        if (jumpIcon != null)
+        {
+            jumpIcon.gameObject.SetActive(canDoubleJump);
+        }
     }
 
     private void FixedUpdate()
@@ -125,14 +148,15 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         if (Keyboard.current != null &&
-            (Keyboard.current.leftShiftKey.wasPressedThisFrame || Keyboard.current.rightShiftKey.wasPressedThisFrame))
+            (Keyboard.current.leftShiftKey.wasPressedThisFrame || Keyboard.current.rightShiftKey.wasPressedThisFrame) && (canDash))
         {
             dashRequested = true;
         }
 
-        if (doubleJump == false && CheckIfOnGround(gameObject))
+        if (doubleJump == false && CheckIfOnGround(gameObject) && canDoubleJump)
         {
             doubleJump = true;
+            jumpIcon.color = new Color(1, 1, 1, 1f);
         }
 
     }
@@ -203,6 +227,7 @@ public class PlayerController : MonoBehaviour
 
             effect.Play();
             doubleJump = false;
+            jumpIcon.color = new Color(1, 1, 1, 0.4f);
             return true;
         } else
         {
