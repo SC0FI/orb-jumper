@@ -48,9 +48,16 @@ public class GameLogic : MonoBehaviour
     private GameObject pauseMenu;
 
     private RectTransform worldspace;
+    [SerializeField]
+    private PlayerAbilityManager abilityManager;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    /*
+    FIX ME
+    FIX ME
+    FIX ME
+    */
     void Start()
     {
         totalCoinsInLevel = GameObject.FindGameObjectsWithTag("Pickup").Length;
@@ -62,7 +69,15 @@ public class GameLogic : MonoBehaviour
         {
             worldspace = goalLocation.GetComponentInChildren<RectTransform>();
         }
-        
+        if (!abilityManager.canPlayerDash())
+        {
+            GameObject[] dash = GameObject.FindGameObjectsWithTag("Dash");
+
+            for (int i = 0; i < dash.Length; i++)
+            {
+                dash[i].SetActive(false);
+            }
+        }
     }
 
     // Update is called once per frame
