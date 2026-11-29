@@ -191,7 +191,7 @@ public class PlayerController : MonoBehaviour
 
     private bool CheckIfOnGround(GameObject gameObject)
     {
-        if (Physics.Raycast(transform.position, Vector3.down, 0.5f))
+        if (Physics.Raycast(transform.position, Vector3.down, 0.6f))
         {
             print("Ground");
             return true;
