@@ -119,7 +119,10 @@ public class GameLogic : MonoBehaviour
             winText.GetComponent<TextMeshProUGUI>().text = "You Lose";
         } else
         {
-            PlayerPrefs.SetInt("level", int.Parse(Regex.Match(SceneManager.GetActiveScene().name, @"\d+").Value));
+            if (int.TryParse(Regex.Match(SceneManager.GetActiveScene().name, @"\d+").Value, out int levelNumber))
+            {
+                PlayerPrefs.SetInt("level", levelNumber);
+            }
             int totalCoins = PlayerPrefs.GetInt("coins");
             PlayerPrefs.SetInt("coins", totalCoins + coins);
             PlayerPrefs.Save();
@@ -127,7 +130,10 @@ public class GameLogic : MonoBehaviour
         gameActive = false;
         playerController.gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezePosition;
         endMenu.SetActive(true);
-        Destroy(GameObject.FindGameObjectsWithTag("Enemy")[0]);
+        foreach (GameObject enemy in GameObject.FindGameObjectsWithTag("Enemy"))
+        {
+            Destroy(enemy);
+        }
         
        
 
