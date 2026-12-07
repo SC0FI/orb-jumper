@@ -62,7 +62,7 @@ public class MainMenu : MonoBehaviour
     {
         int level = PlayerPrefs.GetInt("level");
         print(level);
-        for (int i = 0; i <= level; i++)
+        for (int i = 0; i <= level && i < levels.Length; i++)
         {
             levels[i].interactable = true;
         }

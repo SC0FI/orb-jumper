@@ -50,10 +50,20 @@ public static class Level5VerticalAscentSetup
         // Spread outward so nothing blocks the camera at start, and keep firebreather off start/tier1/summit.
         CreateUfoPlatform("Base_Start", root.transform, ufoPrefab, new Vector3(0f, 0f, 0f), new Vector3(16f, 0.25f, 16f), disableFirebreather: true);
         CreateUfoPlatform("Tier1_North_Jump", root.transform, ufoPrefab, new Vector3(0f, 1.5f, 13.5f), new Vector3(7.5f, 0.225f, 7.5f), disableFirebreather: true);
-        CreateUfoPlatform("Tier2_East_DoubleJump", root.transform, ufoPrefab, new Vector3(8.5f, 2.7f, 10.0f), new Vector3(7.5f, 0.225f, 7.5f), disableFirebreather: false);
-        CreateUfoPlatform("Tier3_SouthEast_Dash", root.transform, ufoPrefab, new Vector3(7.5f, 4.0f, -2.5f), new Vector3(7.5f, 0.225f, 7.5f), disableFirebreather: false);
+        GameObject tier2 = CreateUfoPlatform("Tier2_East_DoubleJump", root.transform, ufoPrefab, new Vector3(8.5f, 2.7f, 10.0f), new Vector3(7.5f, 0.225f, 7.5f), disableFirebreather: false);
+        GameObject tier3 = CreateUfoPlatform("Tier3_SouthEast_Dash", root.transform, ufoPrefab, new Vector3(7.5f, 4.0f, -2.5f), new Vector3(7.5f, 0.225f, 7.5f), disableFirebreather: false);
         CreateUfoPlatform("Tier4_West_Combo", root.transform, ufoPrefab, new Vector3(-5.5f, 5.5f, -3.5f), new Vector3(7.5f, 0.225f, 7.5f), disableFirebreather: false);
         CreateUfoPlatform("Summit_Mothership", root.transform, ufoPrefab, new Vector3(-6.0f, 7.2f, 6.5f), new Vector3(10f, 0.25f, 10f), disableFirebreather: true);
+
+        // Add MovingPlatform + Checkpoint components to Tier2 and Tier3 (oscillating outward away from spawn)
+        ConfigureMovingPlatform(tier2, new Vector3(2.5f, 0f, 0f), 1.2f, 0f);
+        tier2.AddComponent<Checkpoint>();
+
+        ConfigureMovingPlatform(tier3, new Vector3(2.5f, 0.8f, 0f), 1.4f, 1.5f);
+        tier3.AddComponent<Checkpoint>();
+
+        // Add a BouncePad on Tier4 to help launch toward the Summit
+        CreateBouncePad("Tier4_BouncePad", root.transform, new Vector3(-5.5f, 5.75f, -1.0f), new Vector3(2.2f, 0.2f, 2.2f), 14f);
 
         // Configure GameLogic for Location Goal and move the Finish Flag to the Summit
         GameLogic gameLogic = Object.FindFirstObjectByType<GameLogic>();
@@ -95,11 +105,19 @@ public static class Level5VerticalAscentSetup
             }
         }
 
-        // Move Player onto the center of Base_Start
+        // Move Player onto the center of Base_Start and attach FallRespawn
         PlayerController player = Object.FindFirstObjectByType<PlayerController>();
         if (player != null)
         {
-            player.transform.position = ArenaOrigin + new Vector3(0f, 1.5f, 0f);
+            Vector3 startPos = ArenaOrigin + new Vector3(0f, 1.5f, 0f);
+            player.transform.position = startPos;
+
+            FallRespawn respawn = player.GetComponent<FallRespawn>();
+            if (respawn == null)
+            {
+                respawn = player.gameObject.AddComponent<FallRespawn>();
+            }
+            respawn.SetCheckpoint(startPos);
         }
 
         // Move all CameraControllers behind the Player with a clear sightline
@@ -150,7 +168,38 @@ public static class Level5VerticalAscentSetup
         Debug.Log("Set PlayerPrefs 'level' = 4 (Double Jump + Dash unlocked).");
     }
 
-    private static void CreateUfoPlatform(string name, Transform parent, GameObject ufoPrefab, Vector3 localPos, Vector3 scale, bool disableFirebreather)
+    private static void ConfigureMovingPlatform(GameObject target, Vector3 offset, float speed, float phase)
+    {
+        MovingPlatform mover = target.AddComponent<MovingPlatform>();
+        SerializedObject so = new SerializedObject(mover);
+        so.FindProperty("moveOffset").vector3Value = offset;
+        so.FindProperty("speed").floatValue = speed;
+        so.FindProperty("startPhaseOffset").floatValue = phase;
+        so.ApplyModifiedProperties();
+    }
+
+    private static void CreateBouncePad(string name, Transform parent, Vector3 localPos, Vector3 scale, float bounceVelocity)
+    {
+        GameObject pad = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        pad.name = name;
+        pad.transform.SetParent(parent, false);
+        pad.transform.localPosition = localPos;
+        pad.transform.localScale = scale;
+
+        BouncePad bounce = pad.AddComponent<BouncePad>();
+        SerializedObject so = new SerializedObject(bounce);
+        so.FindProperty("bounceVelocity").floatValue = bounceVelocity;
+        so.ApplyModifiedProperties();
+
+        if (pad.TryGetComponent(out Renderer rend))
+        {
+            Material mat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            mat.color = new Color(0.2f, 0.85f, 1f);
+            rend.sharedMaterial = mat;
+        }
+    }
+
+    private static GameObject CreateUfoPlatform(string name, Transform parent, GameObject ufoPrefab, Vector3 localPos, Vector3 scale, bool disableFirebreather)
     {
         GameObject platform = ufoPrefab != null
             ? (GameObject)PrefabUtility.InstantiatePrefab(ufoPrefab, parent)
@@ -173,5 +222,7 @@ public static class Level5VerticalAscentSetup
                 firebreather.gameObject.SetActive(false);
             }
         }
+
+        return platform;
     }
 }
