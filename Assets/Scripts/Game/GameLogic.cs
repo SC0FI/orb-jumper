@@ -23,11 +23,14 @@ public class GameLogic : MonoBehaviour
     public bool gameActive = true;
 
 
+    float timer = 0;
+    [SerializeField]
+    private TextMeshProUGUI speedRunTimer;
     [HideInInspector]
     public int coins = 0;
     [HideInInspector]
     public int totalCoinsInLevel;
-    bool won = false;
+
     [SerializeField]
     private TextMeshProUGUI coinsText;
     [SerializeField]
@@ -43,7 +46,8 @@ public class GameLogic : MonoBehaviour
     [SerializeField]
     private PlayerController playerController;
 
-    private bool paused = false;
+    private bool paused;
+    private float timeScaleBeforePause;
 
     [SerializeField]
     private GameObject pauseMenu;
@@ -69,6 +73,8 @@ public class GameLogic : MonoBehaviour
         //winText.gameObject.SetActive(false);
         //endButton.gameObject.SetActive(false);
         endMenu.SetActive(false);
+        pauseMenu.SetActive(false);
+        UpdateTimerDisplay();
         if (goal == GoalType.Location)
         {
             worldspace = goalLocation.GetComponentInChildren<RectTransform>();
@@ -109,12 +115,26 @@ public class GameLogic : MonoBehaviour
         {
             worldspace.LookAt(Camera.main.transform);
         }
+
+        if (!gameActive || paused)
+            return;
+        timer += Time.deltaTime;
+        UpdateTimerDisplay();
+    }
+
+    private void UpdateTimerDisplay()
+    {
+        var elapsed = TimeSpan.FromSeconds(timer);
+        speedRunTimer.text = elapsed.ToString(@"mm\:ss\.fff");
     }
 
     public void AddCoin()
     {
+        if (!gameActive || paused)
+            return;
+
         coins += 1;
-        if (coins == totalCoinsInLevel && won == false && goal == GoalType.Coin      /*coins == 4 && won == false*/)
+        if (coins == totalCoinsInLevel && goal == GoalType.Coin)
         {
             EndGame("Win");
         }
@@ -122,77 +142,124 @@ public class GameLogic : MonoBehaviour
 
     public void CheckLocationGoal(GameObject enteredObject)
     {
-        if (goal == GoalType.Location && enteredObject == goalLocation && !won)
+        if (gameActive && !paused && goal == GoalType.Location && enteredObject == goalLocation)
         {
-            won = true;
             EndGame("Win");
         }
     }
 
     public void SetCountText()
     {
-        coinsText.text = "Coins: " + coins.ToString() + " / " +  totalCoinsInLevel;
+        coinsText.text = "Coins: " + coins.ToString() + " / " + totalCoinsInLevel;
     }
 
     public void EndGame(String End)
     {
+        if (!gameActive)
+            return;
+
+        gameActive = false;
+        RestoreTimeScale();
+        pauseMenu.SetActive(false);
+        UpdateTimerDisplay();
+
         if (End == "Lose")
         {
             winText.GetComponent<TextMeshProUGUI>().text = "You Lose";
-        } else
+        }
+        else
         {
+
+            var elapsed = System.TimeSpan.FromSeconds(timer);
+            print(elapsed.ToString(@"mm\:ss\.fff"));
+
+
             if (int.TryParse(Regex.Match(SceneManager.GetActiveScene().name, @"\d+").Value, out int levelNumber))
             {
-                PlayerPrefs.SetInt("level", levelNumber);
+                int highestCompletedLevel = PlayerPrefs.GetInt("level", 0);
+                PlayerPrefs.SetInt("level", Mathf.Max(highestCompletedLevel, levelNumber));
+
+                const string timeFormat = @"mm\:ss\.fff";
+                var culture = System.Globalization.CultureInfo.InvariantCulture;
+                string timeKey = $"level{levelNumber}time";
+
+                // Compare at the same millisecond precision used for saving.
+                var newTime = TimeSpan.FromTicks(
+                    elapsed.Ticks - elapsed.Ticks % TimeSpan.TicksPerMillisecond);
+
+                string savedTime = PlayerPrefs.GetString(timeKey, "");
+
+                bool hasRecord = TimeSpan.TryParseExact(
+                    savedTime, timeFormat, culture, out TimeSpan bestTime);
+
+                if (!hasRecord || newTime < bestTime)
+                {
+                    PlayerPrefs.SetString(timeKey, newTime.ToString(timeFormat, culture));
+                }
             }
             int totalCoins = PlayerPrefs.GetInt("coins");
             PlayerPrefs.SetInt("coins", totalCoins + coins);
             PlayerPrefs.Save();
         }
-        gameActive = false;
         playerController.gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezePosition;
         endMenu.SetActive(true);
         foreach (GameObject enemy in GameObject.FindGameObjectsWithTag("Enemy"))
         {
             Destroy(enemy);
         }
-        
-       
+
+
 
     }
 
     public void Restart()
     {
+        RestoreTimeScale();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
-    
+
 
     public void Pause()
     {
-        if (gameActive) { 
-            if (paused) {
-                //UNPAUSE
-                enemyMovement.Pause(false);
-                playerController.Pause(false);
-                pauseMenu.gameObject.SetActive(false);
-                paused = false;
-            } else
-            {
-                //PAUSE
-                enemyMovement.Pause(true);
-                playerController.Pause(true);
-                pauseMenu.gameObject.SetActive(true);
-                paused = true;
-            }
-        } else
+        if (!gameActive)
+            return;
+
+        if (paused)
         {
-            print("Cant Pause! Game is over!");
+            RestoreTimeScale();
+            enemyMovement?.Pause(false);
+            playerController.Pause(false);
         }
+        else
+        {
+            timeScaleBeforePause = Time.timeScale;
+            paused = true;
+            enemyMovement?.Pause(true);
+            playerController.Pause(true);
+            Time.timeScale = 0f;
+        }
+
+        pauseMenu.SetActive(paused);
+    }
+
+    private void RestoreTimeScale()
+    {
+        if (!paused)
+            return;
+
+        Time.timeScale = timeScaleBeforePause;
+        paused = false;
+    }
+
+    private void OnDestroy()
+    {
+        RestoreTimeScale();
     }
 
     public void Exit()
     {
+        RestoreTimeScale();
         SceneManager.LoadScene("MainMenu");
     }
 
