@@ -2721,7 +2721,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 307295717}
+      - m_Target: {fileID: 884220496}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -4813,7 +4813,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuySkin
   mat: {fileID: 2100000, guid: 65554b8f4d9397543b1f23e4c8e8a52f, type: 2}
-  skinPrice: 1
+  skinPrice: 25
   skinName: Green Void
   buyButton: {fileID: 401747741}
   title: {fileID: 1246654891}
@@ -5316,7 +5316,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuySkin
   mat: {fileID: 2100000, guid: 9d868fac7a42a704ba2c964bc9fefdc1, type: 2}
-  skinPrice: 1
+  skinPrice: 35
   skinName: Pink Void
   buyButton: {fileID: 1351603346}
   title: {fileID: 1902529645}
@@ -6040,7 +6040,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuySkin
   mat: {fileID: 2100000, guid: bcb0d0606f2d2ed419cd170e6958dc20, type: 2}
-  skinPrice: 1
+  skinPrice: 35
   skinName: Blue Void
   buyButton: {fileID: 1555220429}
   title: {fileID: 1292153213}
