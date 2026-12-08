@@ -17,9 +17,16 @@ public class EnemyMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(player != null)
+        if (player != null && navMeshAgent != null && navMeshAgent.enabled && navMeshAgent.isOnNavMesh)
         {
-            navMeshAgent.SetDestination(player.position);
+            if (NavMesh.SamplePosition(player.position, out NavMeshHit hit, 100f, NavMesh.AllAreas))
+            {
+                navMeshAgent.SetDestination(hit.position);
+            }
+            else
+            {
+                navMeshAgent.SetDestination(player.position);
+            }
         }
     }
 
