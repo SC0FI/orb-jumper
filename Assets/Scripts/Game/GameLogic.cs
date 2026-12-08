@@ -78,6 +78,19 @@ public class GameLogic : MonoBehaviour
                 dash[i].SetActive(false);
             }
         }
+
+
+        String skinName = PlayerPrefs.GetString("skin");
+
+        Material skinMaterial = Resources.Load<Material>($"Mats/Playerskins/{skinName}");
+
+        if (skinMaterial == null)
+        {
+            Debug.LogError($"Could not find material for skin '{skinName}'.");
+            return;
+        }
+
+        playerController.GetComponentInChildren<Renderer>().sharedMaterial = skinMaterial;
     }
 
     // Update is called once per frame

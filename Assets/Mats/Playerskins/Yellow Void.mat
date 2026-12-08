@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-4891670768867462745
+--- !u!114 &-4629628060997975469
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}
@@ -20,8 +20,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Shader Graphs_player 3
-  m_Shader: {fileID: -6465566751694194690, guid: 7d04b200a02ccd745bcd89c26d2bca8d, type: 3}
+  m_Name: Yellow Void
+  m_Shader: {fileID: -6465566751694194690, guid: e02ebb44d38fbf648bc5824549be16d9, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
