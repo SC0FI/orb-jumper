@@ -33,6 +33,8 @@ public class BuySkin : MonoBehaviour
         if (unlockedByDeafult)
         {
             MarkAsOwned();
+            PlayerPrefs.SetInt(skinName, 1);
+            PlayerPrefs.Save();
         }
         coins = PlayerPrefs.GetInt("coins");
 
