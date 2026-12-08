@@ -16,6 +16,8 @@ public class MainMenu : MonoBehaviour
     [SerializeField]
 
     Button[] levels = {};
+    [SerializeField]
+    private TextMeshProUGUI[] levelTime = {};
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -65,6 +67,11 @@ public class MainMenu : MonoBehaviour
         for (int i = 0; i <= level && i < levels.Length; i++)
         {
             levels[i].interactable = true;
+            if (PlayerPrefs.HasKey("level" + (i+1) + "time"))
+            {
+                levelTime[i].gameObject.SetActive(true);
+                levelTime[i].text = PlayerPrefs.GetString("level" + (i+1) + "time");
+            }
         }
     }
 

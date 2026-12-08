@@ -129,15 +129,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1614956827492202209, guid: 38963e873e6551548ab2583835be0d99, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.5
+      value: 5.972
       objectReference: {fileID: 0}
     - target: {fileID: 1614956827492202209, guid: 38963e873e6551548ab2583835be0d99, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.3
+      value: 4.511
       objectReference: {fileID: 0}
     - target: {fileID: 1614956827492202209, guid: 38963e873e6551548ab2583835be0d99, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.5
+      value: -1.371
       objectReference: {fileID: 0}
     - target: {fileID: 1614956827492202209, guid: 38963e873e6551548ab2583835be0d99, type: 3}
       propertyPath: m_LocalRotation.w
@@ -949,6 +949,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8956062706696156738, guid: d0c58d4739661e042858469aabc83c45, type: 3}
   m_PrefabInstance: {fileID: 474103322}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &558561146 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6839046994171554741, guid: 5b5a6b403aa73054f8ca966c5068cae7, type: 3}
+  m_PrefabInstance: {fileID: 317351070}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &618512425
 GameObject:
   m_ObjectHideFlags: 0
@@ -1083,6 +1094,7 @@ MonoBehaviour:
   goal: 1
   goalLocation: {fileID: 1492498490}
   gameActive: 1
+  speedRunTimer: {fileID: 1015845729}
   coins: 0
   totalCoinsInLevel: 0
   coinsText: {fileID: 317351078}
@@ -1094,6 +1106,7 @@ MonoBehaviour:
   playerController: {fileID: 2145685401}
   pauseMenu: {fileID: 317351075}
   abilityManager: {fileID: 2145685404}
+  infoText: {fileID: 558561146}
 --- !u!4 &660072470
 Transform:
   m_ObjectHideFlags: 0
@@ -1347,6 +1360,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1015845729 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5133727557648017171, guid: 5b5a6b403aa73054f8ca966c5068cae7, type: 3}
+  m_PrefabInstance: {fileID: 317351070}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &1062673296
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2083,7 +2107,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1614956827492202209, guid: 38963e873e6551548ab2583835be0d99, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.8
+      value: 7.4
       objectReference: {fileID: 0}
     - target: {fileID: 1614956827492202209, guid: 38963e873e6551548ab2583835be0d99, type: 3}
       propertyPath: m_LocalPosition.z
