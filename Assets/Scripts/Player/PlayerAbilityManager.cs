@@ -23,7 +23,7 @@ public class PlayerAbilityManager : MonoBehaviour
 
     public bool canPlayerDash()
     {
-        if (asdlevel > 1)
+        if (asdlevel > 3)
         {
             return true;
         } else
@@ -34,7 +34,7 @@ public class PlayerAbilityManager : MonoBehaviour
 
     public bool canPlayerDoubleJump()
     {
-        if(asdlevel > 0)
+        if(asdlevel > 1)
         {
             return true;
         } else
