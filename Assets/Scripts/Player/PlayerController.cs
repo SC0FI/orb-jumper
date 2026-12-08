@@ -158,6 +158,11 @@ public class PlayerController : MonoBehaviour
             jumpIcon.color = new Color(1, 1, 1, 1f);
         }
 
+        if (gameObject.transform.position.y < -6)
+        {
+            gameLogic.EndGame("Lose");
+        }
+
     }
 
     private void OnTriggerEnter(Collider other)
@@ -190,6 +195,7 @@ public class PlayerController : MonoBehaviour
 
     private bool CheckIfOnGround(GameObject gameObject)
     {
+
         if (Physics.Raycast(transform.position, Vector3.down, 0.6f))
         {
             print("Ground");
@@ -233,6 +239,8 @@ public class PlayerController : MonoBehaviour
             print("not on ground");
             return false;
         }
+
+        
         
     }
 
