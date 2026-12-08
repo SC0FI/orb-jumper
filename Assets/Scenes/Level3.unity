@@ -7635,6 +7635,7 @@ MonoBehaviour:
   playerController: {fileID: 266628089}
   pauseMenu: {fileID: 750304139}
   abilityManager: {fileID: 48348915}
+  infoText: {fileID: 1972204413}
 --- !u!4 &1437595312
 Transform:
   m_ObjectHideFlags: 0
@@ -13772,6 +13773,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b5a6b403aa73054f8ca966c5068cae7, type: 3}
+--- !u!114 &1972204413 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6839046994171554741, guid: 5b5a6b403aa73054f8ca966c5068cae7, type: 3}
+  m_PrefabInstance: {fileID: 1972204412}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &1997834194
 PrefabInstance:
   m_ObjectHideFlags: 0

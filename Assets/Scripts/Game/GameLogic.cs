@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Text.RegularExpressions;
 using TMPro;
 using Unity.VisualScripting;
@@ -51,6 +52,9 @@ public class GameLogic : MonoBehaviour
     [SerializeField]
     private PlayerAbilityManager abilityManager;
 
+    [SerializeField]
+    private TextMeshProUGUI infoText;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     /*
@@ -68,6 +72,11 @@ public class GameLogic : MonoBehaviour
         if (goal == GoalType.Location)
         {
             worldspace = goalLocation.GetComponentInChildren<RectTransform>();
+            setInfoText("Reach the end!");
+        }
+        else
+        {
+            setInfoText("Collect all coins!");
         }
         if (!abilityManager.canPlayerDash())
         {
@@ -185,6 +194,38 @@ public class GameLogic : MonoBehaviour
     public void Exit()
     {
         SceneManager.LoadScene("MainMenu");
+    }
+
+    private Coroutine infoTextRoutine;
+
+    private void setInfoText(string text)
+    {
+        if (infoTextRoutine != null)
+            StopCoroutine(infoTextRoutine);
+
+        infoText.text = text;
+        infoText.alpha = 1f;
+        infoText.gameObject.SetActive(true);
+
+        infoTextRoutine = StartCoroutine(FadeInfoText());
+    }
+
+    private IEnumerator FadeInfoText()
+    {
+        yield return new WaitForSecondsRealtime(5f);
+
+        const float fadeDuration = 1f;
+        float fadeStart = Time.unscaledTime;
+
+        while (infoText.alpha > 0f)
+        {
+            float progress = (Time.unscaledTime - fadeStart) / fadeDuration;
+            infoText.alpha = 1f - Mathf.Clamp01(progress);
+            yield return null;
+        }
+
+        infoText.gameObject.SetActive(false);
+        infoTextRoutine = null;
     }
 }
 

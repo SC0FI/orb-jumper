@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -21,10 +22,18 @@ public class BuySkin : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI title;
 
+    [SerializeField]
+    private bool unlockedByDeafult;
+
 
 
     void Start()
     {
+
+        if (unlockedByDeafult)
+        {
+            MarkAsOwned();
+        }
         coins = PlayerPrefs.GetInt("coins");
 
         if (PlayerPrefs.GetInt(skinName) == 1)
